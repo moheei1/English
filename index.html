@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزيتي">
+<meta name="robots" content="noindex">
+<title>رحلتي في الإنجليزية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#141a3a;--mute:#5a6180;--deep:#1f2a6b;--on:#ffffff;--soft:#eef1ff;--line:#d9ddf2;--acc:#ff5a4e;--acc2:#d93a2f;--ok:#0f8a5f;--card:#ffffff;--okbg:rgba(15,138,95,.16);--accbg:rgba(255,90,78,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1230;--ink:#eef0ff;--mute:#a9b0d6;--deep:#1a2357;--soft:#161d47;--line:#2a336b;--acc2:#ff7a70;--ok:#3fd39b;--card:#121a42;--okbg:rgba(63,211,155,.18);--accbg:rgba(255,122,112,.2)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:hidden}
+.en{font-family:Inter,"IBM Plex Sans Arabic",sans-serif;direction:ltr;unicode-bidi:isolate}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4.5vw,34px);margin-bottom:12px}
+h3{font-size:19px;margin:18px 0 8px}
+p{margin:6px 0}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--deep);color:var(--on);padding:22px 0 18px}
+header h1{font-size:clamp(30px,6vw,46px)}
+header .sub{opacity:.85;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 12px;font-size:14px}
+.pill b{color:#ffd0cc}
+#save{font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid rgba(255,255,255,.12)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#cfd5ff;text-decoration:none;padding:12px 12px;min-height:44px;font-weight:500;border-bottom:3px solid transparent}
+nav a.on{color:#fff;border-color:var(--acc)}
+section{display:none;padding:22px 0 60px}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.soft{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.dark{background:var(--deep);border-color:var(--deep);color:#fff}
+.sm{min-height:36px;padding:4px 10px;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:12px}
+.seg button{border:0;background:transparent;font-weight:700}
+.seg button.on{background:var(--deep);color:#fff}
+.seg small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.daybar{display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.daybar .t{flex:1;text-align:center}
+.daybar .t b{display:block;font-size:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;cursor:pointer;background:var(--bg);color:var(--ink);padding:0;min-height:0}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{border-color:var(--acc)}
+.task{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start}
+.chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;background:var(--bg);padding:0;font-size:22px;color:#fff}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.task h4{margin:4px 0 2px;font-size:17px}
+.task .min{color:var(--acc2);font-weight:700;font-size:14px}
+.task ol{margin:6px 0;padding-inline-start:20px}
+.task li{margin:3px 0}
+.task.done h4{text-decoration:line-through;opacity:.7}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.skill{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0}
+.scale{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;font-size:13px;color:var(--mute)}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+.lvl{font-weight:700;font-family:Inter,sans-serif;text-align:center}
+.big{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1;font-family:Inter,sans-serif}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.stat{background:var(--soft);border-radius:14px;padding:14px}
+.stat span{color:var(--mute);font-size:14px}
+.flash{background:var(--deep);color:#fff;border-radius:18px;padding:22px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flash .q{font-size:22px}
+.flash .a{font-size:24px;font-weight:700}
+.flash button{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff}
+.flash .pri{background:var(--acc);border-color:var(--acc)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .en{font-weight:700}
+.ph .ar{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-inline-start:6px}
+.steps{list-style:none;padding:0;margin:0;position:relative}
+.steps li{position:relative;padding:0 30px 18px 0}
+.steps li::before{content:"";position:absolute;right:7px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.steps li::after{content:"";position:absolute;right:13px;top:24px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.now::before{background:var(--acc)}
+.steps b{display:block;font-size:17px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font-size:14px;margin:8px 0;direction:ltr;text-align:left;font-family:Inter,sans-serif}
+pre.ar{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.note{font-size:14px;color:var(--mute)}
+.warn{border-inline-start:4px solid var(--acc);padding:10px 12px;background:var(--soft);border-radius:8px;margin:10px 0}
+.decision{font-weight:700;padding:12px;border-radius:12px;margin:10px 0}
+.decision.go{background:var(--okbg)}
+.decision.stay{background:var(--accbg)}
+.hide{display:none!important}
+.listen{display:none}
+.has-voice .listen{display:inline-flex}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-right:8em;text-align:start}.stack td::before{content:attr(data-l);float:right;width:7.5em;margin-right:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?(c.closest('table').rows[0].cells[i].textContent):''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>رحلتي في الإنجليزية</h1>
+  <div class="sub">من A1 إلى محادثة طبيعية، ثم آيلتس 7 بلا استعجال.</div>
+  <div class="pills">
+   <span class="pill">المستوى الآن <b>A1</b></span>
+   <span class="pill">الهدف القريب <b>A2</b></span>
+   <span class="pill" id="hdrWeek">الأسبوع 1 من 4</span>
+   <span class="pill" id="hdrStreak">أيام منجزة: 0</span>
+   <span class="pill" id="save">الحفظ: على هذا الجهاز</span>
+  </div>
+ </div>
+</header>
+<nav><div class="wrap" id="tabs">
+ <a href="#today" data-t="today">اليوم</a>
+ <a href="#phrases" data-t="phrases">العبارات</a>
+ <a href="#errors" data-t="errors">الأخطاء</a>
+ <a href="#tests" data-t="tests">الاختبارات</a>
+ <a href="#plan" data-t="plan">الخطة</a>
+ <a href="#level" data-t="level">مستواي</a>
+ <a href="#tools" data-t="tools">الأدوات والحفظ</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- اليوم -->
+<section id="today">
+ <div class="soft" id="qsave">
+  <b>نسخة احتياطية لتقدمك</b>
+  <p>تقدمك يُحفظ تلقائيًا في Safari. مرة في الأسبوع انسخ الكود واحفظه في «الملاحظات» احتياطًا.</p>
+  <div class="row"><button class="pri" id="qCopy">انسخ كود تقدمي</button></div>
+  <div id="qRestore" class="hide">
+   <label for="qText">فتحت الملف من جديد؟ الصق آخر كود من «الملاحظات» هنا:</label>
+   <textarea id="qText" class="en" style="min-height:70px"></textarea>
+   <div class="row" style="margin-top:8px"><button class="dark" id="qLoad">استعد تقدمي</button></div>
+  </div>
+ </div>
+ <div class="seg" id="trackSeg">
+  <button data-k="45">45 دقيقة<small>يوم طبيعي</small></button>
+  <button data-k="20">20 دقيقة<small>يوم مزدحم</small></button>
+  <button data-k="10">10 دقائق<small>يوم شديد الانشغال</small></button>
+ </div>
+ <div class="daybar">
+  <button id="prevDay" aria-label="اليوم السابق">→</button>
+  <div class="t"><b id="dayTitle"></b><span id="dayTopic" class="note"></span></div>
+  <button id="nextDay" aria-label="اليوم التالي">←</button>
+ </div>
+ <div class="dots" id="dots"></div>
+ <div id="taskList"></div>
+ <div class="soft">
+  <div class="row"><b>عبارات هذا الأسبوع</b><span class="sp"></span><button class="sm" id="goReview">راجع البطاقات (<span id="dueN">0</span>)</button></div>
+  <div id="weekPhrases"></div>
+ </div>
+ <p class="note">القاعدة: لا تعوّض الأيام الفائتة بمضاعفة الوقت. إن فاتك يوم فأكمل من حيث توقفت، و10 دقائق أفضل من لا شيء.</p>
+</section>
+
+<!-- العبارات -->
+<section id="phrases">
+ <h2>بنك العبارات</h2>
+ <p>تتعلم العبارة كاملة كما يقولها الناس، لا الكلمة وحدها. اقرأ المعنى العربي، قل الإنجليزية بصوت عالٍ، ثم اكشفها واستمع.</p>
+ <div class="flash" id="flash"></div>
+ <div class="grid3" style="margin-top:10px">
+  <div class="stat"><span>مستحقة اليوم</span><div class="big" id="stDue">0</div></div>
+  <div class="stat"><span>ثابتة في ذاكرتك (7 أيام فأكثر)</span><div class="big" id="stMature">0</div></div>
+  <div class="stat"><span>مجموع عباراتك</span><div class="big" id="stAll">0</div></div>
+ </div>
+ <div class="card">
+  <b>أضف عبارة جديدة</b>
+  <div class="grid2">
+   <div><label for="nEn">بالإنجليزية</label><input id="nEn" class="en" placeholder="I usually wake up at 6."></div>
+   <div><label for="nAr">المعنى بالعربية</label><input id="nAr" placeholder="عادة أستيقظ الساعة 6"></div>
+  </div>
+  <label for="nSrc">من أين؟ (اختياري)</label><input id="nSrc" placeholder="ELLLO / ChatGPT / فيديو">
+  <div class="row" style="margin-top:10px"><button class="pri" id="addPh">أضف للبطاقات</button></div>
+ </div>
+ <div class="row"><label for="phFilter" style="margin:0">اعرض</label><select id="phFilter" style="width:auto"></select><input id="phSearch" placeholder="بحث" style="flex:1"></div>
+ <div id="phList"></div>
+</section>
+
+<!-- الأخطاء -->
+<section id="errors">
+ <h2>سجل الأخطاء</h2>
+ <p>سجّل كل خطأ يكرره ChatGPT أو Claude عليك. حين يتكرر الخطأ اضغط +1. الهدف أن تختفي أخطاؤك الثلاثة الأكثر تكرارًا من محادثتك.</p>
+ <div class="card">
+  <div class="grid2">
+   <div><label for="eSaid">ما قلته</label><input id="eSaid" class="en" placeholder="I am dinner"></div>
+   <div><label for="eRight">الصحيح</label><input id="eRight" class="en" placeholder="I am having dinner"></div>
+  </div>
+  <div class="grid2">
+   <div><label for="eType">نوع الخطأ</label><select id="eType"></select></div>
+   <div><label for="eNote">ملاحظة بالعربية (اختياري)</label><input id="eNote" placeholder="نسيت الفعل"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="addErr">سجّل الخطأ</button><button id="errToCard">سجّله وأضف الصحيح للبطاقات</button></div>
+ </div>
+ <h3>أكثر أنواع أخطائك</h3>
+ <div id="errTypes"></div>
+ <h3>أخطاؤك</h3>
+ <div id="errList"></div>
+ <details>
+  <summary>أخطاء ظهرت في الاختبار التشخيصي (للرجوع)</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>قلت</th><th>الصحيح</th><th>النوع</th></tr></thead><tbody id="diagErr"></tbody></table></div>
+ </details>
+</section>
+
+<!-- الاختبارات -->
+<section id="tests">
+ <h2>الاختبارات</h2>
+ <div class="grid2">
+  <div class="soft">
+   <b>الاختبار الأسبوعي (اليوم 7، نحو 25 دقيقة)</b>
+   <ol>
+    <li>استماع: انسخ أمر «اختبار الاستماع» إلى ChatGPT، ثم شغّل الصوت. ترجم كل جملة إلى العربية. الدرجة من 8.</li>
+    <li>محادثة: انسخ أمر «مقابلة المحادثة» إلى ChatGPT، وأجب صوتيًا عن 6 أسئلة دون مساعدة.</li>
+    <li>التصحيح: انسخ نص المحادثة كاملًا من ChatGPT والصقه في Claude مع أمر «تصحيح الاختبار».</li>
+    <li>سجّل الأرقام هنا، وستظهر لك نتيجة: تقدّم أو أعد الأسبوع.</li>
+   </ol>
+   <div class="row"><button class="sm" data-copy="testL">نسخ أمر اختبار الاستماع</button><button class="sm" data-copy="testS">نسخ أمر مقابلة المحادثة</button><button class="sm" data-copy="grade">نسخ أمر تصحيح الاختبار</button></div>
+  </div>
+  <div class="soft">
+   <b>الاختبار الشهري (نهاية الأسبوع 4، نحو 45 دقيقة)</b>
+   <p>بنفس طريقة الاختبار التشخيصي: 8 جمل استماع، 6 أسئلة محادثة، 5 جمل تكرار، نص قراءة قصير، و5 جمل كتابة. اكتب لـ Claude في هذا المشروع: <b>«ابدأ الاختبار الشهري الأول»</b>، فيجريه معك سؤالًا بعد سؤال ويحدّث الخطة بحسب نتيجتك.</p>
+   <p class="note">المقارنة بخط البداية (15 ديسمبر): استماع 4/8، محادثة 1/6 كاملة، 10 طلبات إعادة، تكرار 3/5.</p>
+  </div>
+ </div>
+ <div class="card">
+  <b>سجّل نتيجة</b>
+  <div class="grid3">
+   <div><label for="tKind">النوع</label><select id="tKind"><option value="w">أسبوعي</option><option value="m">شهري</option></select></div>
+   <div><label for="tWeek">الأسبوع</label><select id="tWeek"></select></div>
+   <div><label for="tDate">التاريخ</label><input id="tDate" type="date"></div>
+   <div><label for="tL">الاستماع (من 8)</label><input id="tL" type="number" min="0" max="8" inputmode="numeric"></div>
+   <div><label for="tS">جمل محادثة تامة (من 6)</label><input id="tS" type="number" min="0" max="6" inputmode="numeric"></div>
+   <div><label for="tR">عدد طلبات الإعادة</label><input id="tR" type="number" min="0" inputmode="numeric"></div>
+   <div><label for="tP">تكرار الجمل (من 5، اختياري)</label><input id="tP" type="number" min="0" max="5" inputmode="numeric"></div>
+  </div>
+  <div id="mLevels" class="hide">
+   <label>المستويات بعد الاختبار الشهري (كما يقدّرها Claude)</label>
+   <div class="grid3" id="mLevelSel"></div>
+  </div>
+  <label for="tN">ملاحظة (أهم الأخطاء)</label><input id="tN">
+  <div class="row" style="margin-top:10px"><button class="pri" id="addTest">احفظ النتيجة</button></div>
+  <div id="decision"></div>
+ </div>
+ <h3>تطور النتائج</h3>
+ <div id="trend"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>النوع</th><th>استماع</th><th>محادثة</th><th>إعادة</th><th>تكرار</th><th>ملاحظة</th><th></th></tr></thead><tbody id="testRows"></tbody></table></div>
+</section>
+
+<!-- الخطة -->
+<section id="plan">
+ <h2>خارطة الطريق</h2>
+ <p>الانتقال من مرحلة لأخرى بالاختبار، لا بإنهاء الدروس. المدد تقديرية لمن يلتزم بمسار 45 دقيقة أغلب الأيام.</p>
+ <ul class="steps" id="road"></ul>
+ <h3>الأسابيع الأربعة الأولى</h3>
+ <div id="weeksDetail"></div>
+ <h3>كيف بُني المنهج</h3>
+ <div class="grid2" id="method"></div>
+ <h3>قواعد تعديل الخطة</h3>
+ <div class="card">
+  <ul>
+   <li><b>تقدّم للأسبوع التالي</b> إذا كان الاستماع 6/8 فأكثر، والجمل التامة 4/6 فأكثر.</li>
+   <li><b>أعد الأسبوع</b> بدروس ومواضيع جديدة من النوع نفسه إذا قلّ أحدهما. الإعادة جزء من الخطة وليست فشلًا.</li>
+   <li>إذا حصلت على 8/8 و6/6 في أسبوعين متتاليين، نسرّع إدخال مواد A2.</li>
+   <li>إذا كانت أغلب أيامك 10 أو 20 دقيقة، فتوقّع أن يأخذ الأسبوع 10 أيام بدل 7. هذا طبيعي.</li>
+   <li>بعد الاختبار الشهري يحدّث Claude الأسابيع الأربعة التالية بحسب نتيجتك وسجل أخطائك.</li>
+  </ul>
+ </div>
+ <h3>معايير الانتقال بين المستويات</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>الانتقال</th><th>استماع</th><th>محادثة</th><th>عبارات</th><th>قراءة وكتابة</th></tr></thead><tbody id="gates"></tbody></table></div>
+ <p class="note">يُشترط النجاح في اختبارين شهريين متتاليين قبل إعلان الانتقال.</p>
+</section>
+
+<!-- مستواي -->
+<section id="level">
+ <h2>مستواك الآن: A1 في أغلب المهارات</h2>
+ <p>يفهم الجمل القصيرة بالمضارع، ويعرّف بنفسه. الفجوة الكبرى: فهم الكلام المتصل وبناء جملة تامة فيها فعل، خصوصًا للماضي والمستقبل.</p>
+ <div class="card">
+  <div class="scale"><div></div><div class="en"><span>Pre-A1</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span></div><div></div></div>
+  <div id="skills"></div>
+  <p class="note" id="skillsNote">الأشرطة الداكنة: نتيجة التشخيص (15 ديسمبر 2026). الحمراء: آخر اختبار شهري إن وُجد.</p>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <b>نقاط الضعف (من اختباراتك)</b>
+   <ul>
+    <li>الاستماع: النفي (doesn't / didn't)، الماضي، last night، جمل الشرط، الجمل الطويلة، الكلام المتصل. يحتاج إعادة وإبطاء.</li>
+    <li>المحادثة: فهم السؤال نفسه، والجملة بلا فعل (I am dinner)، والماضي والمستقبل، وإبداء الرأي، وحروف الجر وترتيب الكلمات (university imam).</li>
+    <li>النطق والسمع: was/with، very/the، well/all. قد تكون من السمع أكثر من المخارج.</li>
+    <li>الكتابة: الإملاء (student, university)، والترجمة الحرفية (my old is …)، وغياب الترقيم.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <b>الأولويات بالترتيب</b>
+   <ol>
+    <li>فهم الأسئلة اليومية من أول أو ثاني مرة.</li>
+    <li>جملة تامة فيها فاعل وفعل: الآن، أمس، غدًا.</li>
+    <li>عبارات جاهزة للنجاة: الطلب، الإعادة، الرأي.</li>
+    <li>تمييز الأصوات المتشابهة بالسمع والتكرار.</li>
+    <li>القراءة والكتابة تدريجيًا من نصوص ما سمعته.</li>
+   </ol>
+  </div>
+ </div>
+ <div class="card">
+  <b>المدة الواقعية (45 دقيقة أغلب الأيام)</b>
+  <div id="timeline"></div>
+  <p class="note">مبني على التقدير الإرشادي لكامبريدج لساعات التعلم الموجَّه (نحو 180–200 ساعة إلى A2، و350–400 إلى B1، و500–600 إلى B2، و700–800 إلى C1)، ودرجة آيلتس 7 تقابل بداية C1 تقريبًا. إضافة 20–30 دقيقة استماع سهل يوميًا (في السيارة مثلًا) قد تختصر المدة بعدة أشهر.</p>
+ </div>
+</section>
+
+<!-- الأدوات -->
+<section id="tools">
+ <h2>الأدوات: كل أداة لها وظيفة واحدة</h2>
+ <div class="grid2">
+  <div class="card"><b>ChatGPT: شريك المحادثة والاستماع</b><p>كل يوم. محادثة صوتية بطيئة، قصص قصيرة للاستماع، والاختبار الأسبوعي الصوتي.</p></div>
+  <div class="card"><b>Claude: المصحح والمدرب</b><p>مرتين أو ثلاثًا أسبوعيًا. تصحيح ما كتبته أو قلته، وتصحيح الاختبار الأسبوعي، والاختبار الشهري، وتحديث الخطة داخل هذا المشروع.</p></div>
+  <div class="card"><b>هذه اللوحة: الذاكرة</b><p>المهام، بطاقات العبارات بالتكرار المتباعد، سجل الأخطاء، والنتائج.</p></div>
+  <div class="card"><b>ELLLO والمجلس الثقافي البريطاني</b><p>مقاطع استماع قصيرة بنص مكتوب وأسئلة. لا تحتاج غيرها في الشهر الأول.</p></div>
+ </div>
+ <h3>طريقة استعمال ChatGPT الصوتي خطوة بخطوة</h3>
+ <div class="card"><ol>
+  <li>من قسم «اليوم» اضغط زر «نسخ أمر ChatGPT».</li>
+  <li>افتح تطبيق ChatGPT، ثم ابدأ محادثة جديدة (أيقونة القلم في الأعلى).</li>
+  <li>اضغط مطولًا في خانة الكتابة، واختر «لصق»، ثم أرسل الرسالة.</li>
+  <li>اضغط زر الصوت (أيقونة الموجات الصوتية بجانب خانة الكتابة)، وتكلم.</li>
+  <li>إن لم تفهم قل: <span class="en">Repeat, please</span> أو <span class="en">Slowly, please</span>. وإن احتجت الترجمة قل: <span class="en">Arabic</span>.</li>
+  <li>في النهاية قل: <span class="en">Finish</span>. ثم أغلق الصوت، وستجد نص المحادثة مكتوبًا في الشاشة مع أخطائك.</li>
+  <li>انقل أهم خطأين إلى «سجل الأخطاء»، وأهم 3 عبارات إلى «بنك العبارات».</li>
+ </ol></div>
+ <h3>الأوامر الجاهزة</h3>
+ <div id="prompts"></div>
+ <h3>المصادر</h3>
+ <div id="resources"></div>
+ <h3>الحفظ والتصدير والاستعادة</h3>
+ <div class="card">
+  <p id="saveExplain">تقدّمك يحفظ تلقائيًا.</p>
+  <div class="row"><button class="dark" id="expCopy">نسخ نسخة احتياطية</button><button id="expDl" class="hide">تنزيل ملف النسخة</button></div>
+  <label for="impText">استعادة: الصق نص النسخة الاحتياطية هنا أو اختر ملفها</label>
+  <textarea id="impText" class="en" placeholder='{"v":1,...}'></textarea>
+  <div class="row" style="margin-top:8px"><input type="file" id="impFile" accept=".json,application/json,text/plain" style="flex:1"><button id="impBtn">استعد التقدم</button></div>
+  <div id="impConfirm" class="warn hide">سيحل هذا محل كل تقدمك الحالي. <button class="pri sm" id="impYes">نعم، استعد</button> <button class="sm" id="impNo">إلغاء</button></div>
+  <label for="rate">سرعة النطق في اللوحة</label>
+  <select id="rate" style="width:auto"><option value="0.7">بطيئة جدًا</option><option value="0.85">بطيئة</option><option value="1">عادية</option></select>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const nn=(v,d)=>v==null?d:v;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* ---------- المحتوى ---------- */
+const EL='https://elllo.org/video/A1BEG/', BC='https://learnenglish.britishcouncil.org/free-resources/', A2IDX='https://elllo.org/levels/index-A2-1.htm';
+const L=(t,u,s)=>({t,u,s});
+const STORY=t=>({t:'قصة صوتية قصيرة من ChatGPT: '+t,story:t});
+const WEEKS=[
+{n:1,t:'نفسي ويومي',goal:'أن تعرّف بنفسك وبيومك في جمل تامة، وتطلب الإعادة بثقة.',hint:'أنماط ضمنية: I am… / I study… / Every day, I…',task:'سجّل بصوتك على الجوال تعريفًا بنفسك لمدة دقيقة لزميل جديد في الجامعة، ثم أعد تسجيله بعد تصحيح ChatGPT.',
+ days:[
+ {l:L('What is your name?',EL+'A1-002-SYUZAN-NAME.htm','ELLLO'),tp:'my name, my age and my city',ta:'اسمك وعمرك ومدينتك'},
+ {l:L('Where are you from?',EL+'A1-003-BILLIE-WHERE-FROM.htm','ELLLO'),tp:'where I live and my family',ta:'أين تسكن وعائلتك'},
+ {l:L('Ten Things about Me!',EL+'A1-001-SARAH-TEN-THINGS.htm','ELLLO'),tp:'my studies at university',ta:'دراستك في الجامعة'},
+ {l:L('Meeting other students',BC+'listening/a1/meeting-other-students','British Council'),tp:'meeting a new classmate',ta:'التعرف على زميل جديد'},
+ {l:L('Where do you go in the morning?',EL+'A1-009-NERRY-WHAT-DO-MORNING.htm','ELLLO'),tp:'my morning routine',ta:'روتينك الصباحي'},
+ {l:L('Where do you go on the weekend?',EL+'A1-015-SYUZAN-WHERE-GO-WEEKEND.htm','ELLLO'),tp:'my evening and my weekend',ta:'مساؤك وعطلتك',task:1}],
+ qs:['What is your name?','Where do you live?','What do you study?','What do you do every morning?','What do you do in the evening?','Do you like your university? Why?']},
+{n:2,t:'الآن وما أحبه',goal:'أن تصف ما تفعله الآن، وما تحبه وما لا تحبه، وتسأل: What about you?',hint:'أنماط ضمنية: I\'m having… / I like… / I don\'t like… / He doesn\'t…',task:'أثناء العشاء أو في البيت، صف لـ ChatGPT في 5 جمل ما تفعله أنت ومن حولك الآن، ثم 3 أشياء تحبها و3 لا تحبها.',
+ days:[
+ {l:L('Likes and Dislikes','https://elllo.org/book/A1/video/A1BEG/A1-03-Likes-Food.html','ELLLO'),tp:'food I like and food I don\'t like',ta:'أكل تحبه وأكل لا تحبه'},
+ {l:L('What foods do you dislike?',EL+'A1-014-JULIE-FOODS-DISLIKE.htm','ELLLO'),tp:'my favorite things',ta:'أشياؤك المفضلة'},
+ {l:L('What are you doing right now?',A2IDX,'ELLLO A2: ابحث عن العنوان في الصفحة'),tp:'what I am doing now',ta:'ماذا تفعل الآن'},
+ {l:L('Talk about a family member',EL+'A1-006-NERRY-DESCRIBE-FAMILY.htm','ELLLO'),tp:'a family member or a friend',ta:'فرد من عائلتك أو صديق'},
+ {l:L('Ordering in a café',BC+'listening/a1/ordering-cafe','British Council'),tp:'ordering food and drinks',ta:'طلب الأكل والشراب'},
+ {l:L('Meeting people at a dinner',BC+'listening/a1/meeting-people-dinner','British Council'),tp:'what people around me are doing now',ta:'ماذا يفعل من حولك الآن',task:1}],
+ qs:['What are you doing now?','What do you like?','What don\'t you like?','What is your favorite food?','Tell me about your friend.','What do you do on the weekend?']},
+{n:3,t:'أمس',goal:'أن تحكي ما حدث أمس في 6 جمل مرتبة بالماضي، وتفهم didn\'t وlast night.',hint:'أنماط ضمنية: Yesterday was… / I went… / I didn\'t… / First… Then… After that…',task:'احكِ لـ ChatGPT قصة يومك أمس في دقيقة: First… Then… After that… ثم اطلب منه أن يعيد قصتك صحيحة، وكررها بعده.',
+ days:[
+ {l:STORY('what I did yesterday'),tp:'what I did yesterday',ta:'ماذا فعلت أمس'},
+ {l:L('A voicemail message',BC+'listening/a1/voicemail-message','British Council'),tp:'last night',ta:'الليلة الماضية'},
+ {l:STORY('a short trip last year'),tp:'a trip I remember',ta:'رحلة تتذكرها'},
+ {l:L('Missing a class',BC+'listening/a2/missing-class','British Council A2: أصعب قليلًا'),tp:'a day at university last week',ta:'يوم في الجامعة الأسبوع الماضي'},
+ {l:STORY('last Friday with family'),tp:'last Friday',ta:'الجمعة الماضية'},
+ {l:STORY('a good day'),tp:'a good day I remember',ta:'يوم جميل تتذكره',task:1}],
+ qs:['What did you do yesterday?','Did you sleep well last night?','Where did you go last weekend?','What did you eat yesterday?','How was your day?','What did you watch last week?']},
+{n:4,t:'غدًا ورأيي',goal:'أن تتكلم عن خططك، وتستعمل if، وتبدي رأيك بسبب: I think… because…',hint:'أنماط ضمنية: I\'m going to… / I will… / If…, I\'ll… / I think… because…',task:'تكلّم دقيقتين: أسبوعي القادم ورأيي في تعلم الإنجليزية. ثم أجرِ الاختبار الشهري الأول مع Claude.',
+ days:[
+ {l:L('What will you do this month?',A2IDX,'ELLLO A2: ابحث عن العنوان في الصفحة'),tp:'my plans for this month',ta:'خططك لهذا الشهر'},
+ {l:L('What are you going to do tonight?',A2IDX,'ELLLO A2: ابحث عن العنوان في الصفحة'),tp:'my plans for tonight and tomorrow',ta:'خططك الليلة وغدًا'},
+ {l:L('Daniel\'s Weekend Plans',A2IDX,'ELLLO A2: ابحث عن العنوان في الصفحة'),tp:'my weekend plans',ta:'خطط عطلتك'},
+ {l:L('Changing plans',BC+'listening/a2/changing-plans','British Council A2'),tp:'what I will do if it rains',ta:'ماذا ستفعل إن أمطرت'},
+ {l:L('Making suggestions',BC+'speaking/a1/making-suggestions','British Council'),tp:'suggesting plans to a friend',ta:'اقتراح خطة على صديق'},
+ {l:L('Is your town nice?',A2IDX,'ELLLO A2: ابحث عن العنوان في الصفحة'),tp:'my opinion about my city and about learning English',ta:'رأيك في مدينتك وفي تعلم الإنجليزية',task:1}],
+ qs:['What are your plans for tomorrow?','What are you going to do this weekend?','If it rains tomorrow, what will you do?','What do you think about learning English?','What is the hardest part of English for you?','What will you do next month?']}
+];
+const PH=[
+['p101',1,'My name is …','اسمي … (قل اسمك)'],['p102',1,'How old are you?','كم عمرك؟'],['p103',1,'I\'m a university student.','أنا طالب جامعي.'],['p104',1,'I live in a big city.','أسكن في مدينة كبيرة.'],['p105',1,'Every day, I go to the university.','كل يوم أذهب إلى الجامعة.'],['p106',1,'In the morning, I drink coffee.','في الصباح أشرب القهوة.'],['p107',1,'In the evening, I read the Quran.','في المساء أقرأ القرآن.'],['p108',1,'Sorry, can you say that again, please?','عذرًا، هل تعيد ذلك من فضلك؟'],['p109',1,'Can you speak slowly, please?','هل تتكلم ببطء من فضلك؟'],['p110',1,'What does this word mean?','ماذا تعني هذه الكلمة؟'],['p111',1,'Sorry, I don\'t understand.','عذرًا، لا أفهم.'],['p112',1,'Nice to meet you.','سعيد بلقائك.'],
+['p201',2,'I\'m having dinner with my friend.','أتناول العشاء مع صديقي.'],['p202',2,'I\'m studying English now.','أدرس الإنجليزية الآن.'],['p203',2,'What are you doing now?','ماذا تفعل الآن؟'],['p204',2,'I like reading books.','أحب قراءة الكتب.'],['p205',2,'I don\'t like cold weather.','لا أحب الطقس البارد.'],['p206',2,'He doesn\'t like coffee.','هو لا يحب القهوة.'],['p207',2,'My favorite food is kabsa.','أكلتي المفضلة الكبسة.'],['p208',2,'I love reading the Quran.','أحب قراءة القرآن.'],['p209',2,'What about you?','وماذا عنك؟'],['p210',2,'My friend helps me.','صديقي يساعدني.'],['p211',2,'Me too.','وأنا كذلك.'],['p212',2,'I\'m busy right now.','أنا مشغول الآن.'],
+['p301',3,'Yesterday was very hot.','كان أمس حارًا جدًا.'],['p302',3,'Yesterday, I studied English at home.','أمس درست الإنجليزية في البيت.'],['p303',3,'I went to the university.','ذهبت إلى الجامعة.'],['p304',3,'I didn\'t sleep well last night.','لم أنم جيدًا الليلة الماضية.'],['p305',3,'I was tired.','كنت متعبًا.'],['p306',3,'I watched a video.','شاهدت مقطعًا.'],['p307',3,'I had lunch with my family.','تغديت مع عائلتي.'],['p308',3,'What did you do yesterday?','ماذا فعلت أمس؟'],['p309',3,'Last weekend, I visited my friend.','في العطلة الماضية زرت صديقي.'],['p310',3,'It was a good day.','كان يومًا جميلًا.'],['p311',3,'After that, I went home.','بعد ذلك رجعت إلى البيت.'],['p312',3,'Did you sleep well?','هل نمت جيدًا؟'],
+['p401',4,'Tomorrow, I\'m going to study.','غدًا سأدرس.'],['p402',4,'Tomorrow, I will stay at home.','غدًا سأبقى في البيت.'],['p403',4,'If it rains, we\'ll stay at home.','إذا أمطرت سنبقى في البيت.'],['p404',4,'What are your plans for tomorrow?','ما خططك للغد؟'],['p405',4,'I think learning English is important.','أعتقد أن تعلم الإنجليزية مهم.'],['p406',4,'It\'s useful because I can talk to people.','إنه مفيد لأني أستطيع التحدث مع الناس.'],['p407',4,'In my opinion, speaking is the hardest part.','في رأيي التحدث هو أصعب جزء.'],['p408',4,'I agree.','أوافق.'],['p409',4,'I\'m not sure.','لست متأكدًا.'],['p410',4,'Next week, I\'m going to visit my family.','الأسبوع القادم سأزور عائلتي.'],['p411',4,'I want to speak English well.','أريد أن أتحدث الإنجليزية جيدًا.'],['p412',4,'Let\'s practice together.','لنتدرب معًا.']
+].map(([id,w,en,ar])=>({id,w,en,ar,seed:1}));
+const ETYPES=['جملة بلا فعل','الزمن (ماضٍ/مستقبل)','حرف جر','ترتيب الكلمات','كلمة خطأ','نطق أو سمع','إملاء','ترجمة حرفية','أخرى'];
+const DIAG=[['I am dinner','I am having dinner','جملة بلا فعل'],['I am a student in university X','I am a student at X University','ترتيب الكلمات'],['I am a learning the book… (عن أمس)','Yesterday, I studied English.','الزمن (ماضٍ/مستقبل)'],['In my house (عن خطط الغد)','Tomorrow, I will stay at home.','جملة بلا فعل'],['with chatgpt (عن رأيك)','I think learning English is important.','أخرى'],['Yesterday with very hot','Yesterday was very hot.','نطق أو سمع'],['I want to speak English all','I want to speak English well.','نطق أو سمع'],['my old is …','I am … years old.','ترجمة حرفية'],['steudint / eunversity','student / university','إملاء'],['I happy Quran','I love the Quran.','جملة بلا فعل'],['She is drink','She drinks','الزمن (ماضٍ/مستقبل)']];
+const LV=['Pre-A1','A1','A1+','A2','A2+','B1','B2','C1'];
+const LVV={'Pre-A1':.5,'A1':1,'A1+':1.5,'A2':2,'A2+':2.5,'B1':3,'B2':4,'C1':5};
+const SK=[['listen','الاستماع','A1'],['speak','المحادثة','A1'],['read','القراءة','A1+'],['write','الكتابة','Pre-A1'],['vocab','المفردات','A2'],['pron','النطق','A1'],['gram','الدقة النحوية','Pre-A1']];
+const SKN={listen:'',speak:'',read:'A1 وبداية A2',write:'Pre-A1 إلى A1',vocab:'استيعابية بالسياق',pron:'تقدير مبدئي',gram:'تُعلَّم ضمنيًا'};
+const ROAD=[
+['المرحلة 1: النجاة في المحادثة','الشهور 1 إلى 4 · من A1 إلى A2','استماع بطيء مفهوم، 300 عبارة جاهزة، محادثة يومية مع ChatGPT، والماضي والمستقبل بالعبارات.'],
+['المرحلة 2: محادثات الحياة اليومية','الشهور 5 إلى 12 · من A2 إلى B1','بودكاست للمتعلمين، قصص مبسطة 15 دقيقة يوميًا، يوميات قصيرة يصححها Claude، وموضوعات أطول.'],
+['المرحلة 3: الاستقلال','الشهور 13 إلى 24 · من B1 إلى B2','محتوى حقيقي بترجمة إنجليزية، نقاش وإبداء رأي، كتابة فقرات، ومفردات أكاديمية.'],
+['المرحلة 4: آيلتس 7','بعد الشهر 24 · من B2 إلى C1','تدريب على شكل الاختبار بأقسامه الأربعة، مهام الكتابة 1 و2، واختبارات تجريبية كاملة.']];
+const GATES=[['A1 ← A2','7/8 من جمل A2 البطيئة بسماعين على الأكثر','دقيقتان عن يومك وأمسك وغدك، و70% جمل تامة، و3 طلبات إعادة أو أقل','250 عبارة ثابتة','تفهم نصًا قصيرًا عن الروتين، وتكتب 5 جمل مرتبة بترقيم'],['A2 ← B1','تفهم مقطع ELLLO A2 أو B1 من مرتين دون نص','5 دقائق محادثة بلا توقف طويل، وتحكي قصة وتبدي رأيًا بسببين','600 عبارة ثابتة','تقرأ قصة مبسطة كاملة، وتكتب فقرة 80 كلمة'],['B1 ← B2','بودكاست عادي السرعة بفهم 70%','نقاش 10 دقائق في موضوع عام','مفردات أكاديمية أساسية','مقالة 250 كلمة مرتبة'],['B2 ← آيلتس 7','7 في اختبار تجريبي للاستماع','7 في تقييم محادثة بمعايير آيلتس','معجم متنوع ودقيق','7 في القراءة والكتابة التجريبية']];
+const METHOD=[['الخيوط الأربعة (Four Strands)','كل يوم فيه: إدخال مفهوم (الاستماع)، إخراج (المحادثة)، تعلم مركّز على اللغة (البطاقات والأخطاء)، وطلاقة (الظل والتكرار).'],['الإدخال المفهوم','مقاطع قصيرة بطيئة تفهم معظمها، تسمعها مرارًا حتى تفهمها كاملة.'],['التعليم التواصلي','الهدف أن توصل معناك في موقف حقيقي، لا أن تحفظ القواعد.'],['التكرار المتباعد','بطاقات العبارات تعود إليك قبل أن تنساها: بعد يوم، ثم يومين، ثم 4، ثم 7، ثم 14، ثم 30.'],['المنهج المعجمي','تحفظ العبارة كاملة (I\'m having dinner) فتأتيك القاعدة ضمنيًا دون شرح نحوي.'],['الظل (Shadowing)','تسمع الجملة وتكررها مع المتكلم بالإيقاع نفسه، فيتحسن السمع والنطق معًا.'],['التعلم بالمهام','كل أسبوع ينتهي بمهمة حقيقية: تعريف بنفسك، وصف، قصة، خطة.']];
+const RES=[['ELLLO: دروس A1 (دقيقة واحدة)','https://elllo.org/index-A1.htm','فيديو ونص وأسئلة. مصدر الاستماع الأساسي للأسبوعين 1 و2.'],['ELLLO: دروس A2','https://elllo.org/levels/index-A2-1.htm','للأسبوعين 2 و4، ابحث عن عنوان الدرس في الصفحة.'],['المجلس الثقافي البريطاني: استماع A1','https://learnenglish.britishcouncil.org/free-resources/listening/a1','حوارات واقعية قصيرة مع نص وتمارين.'],['المجلس الثقافي البريطاني: استماع A2','https://learnenglish.britishcouncil.org/free-resources/listening/a2','للأسبوعين 3 و4 وما بعدهما.'],['المجلس الثقافي البريطاني: محادثة A1','https://learnenglish.britishcouncil.org/free-resources/speaking/a1','عبارات المواقف: التعارف، والتحقق من الفهم، والاقتراح.'],['YouGlish','https://youglish.com/','اكتب كلمة مثل was أو well واسمعها من متحدثين حقيقيين.'],['Easy English (للمرحلة 2)','https://easy-languages.org/easy-english','مقابلات شارع حقيقية بترجمة. لا تبدأ بها قبل A2.'],['ChatGPT','https://chatgpt.com/','شريك المحادثة الصوتية.'],['Claude','https://claude.ai/','المصحح والمدرب.']];
+
+/* ---------- الأوامر ---------- */
+const wk=()=>WEEKS[S.week-1];
+const wkPh=w=>PH.filter(p=>p.w===w).map(p=>p.en);
+const P={
+talk:(tp,w)=>`You are my friendly English speaking partner. My level is A1 (beginner). My first language is Arabic.
+Rules:
+1. Speak slowly. Use short, simple sentences.
+2. Ask me ONE short question at a time about: ${tp}.
+3. If I make a mistake, say the correct sentence, ask me to repeat it once, then continue.
+4. Help me use these phrases: ${wkPh(w).slice(0,8).join(' / ')}
+5. If I say "Arabic", explain your last sentence in Arabic in one short line.
+6. Keep every reply under 25 words.
+7. When I say "finish", give me my 3 most important mistakes with the correct sentences, and 3 useful phrases from today.`,
+quick:tp=>`Ask me 5 quick, easy questions about ${tp}, one at a time. My level is A1. Speak slowly. After each answer, say my sentence correctly in one short line, then ask the next question.`,
+story:t=>`Tell me a very short story (6 short sentences) about ${t}. Use the past tense (was, went, didn't...). My level is A1. Speak slowly.
+Then ask me 3 easy questions about the story, one at a time.
+After that, tell the story again at normal speed.`,
+write:tp=>`أنا متعلم إنجليزية مستواي A1، ولا أريد شرحًا نحويًا طويلًا.
+هذه جمل كتبتها عن: ${tp}
+(اكتب جملك هنا)
+
+لكل جملة أعطني:
+1) الجملة الصحيحة بالإنجليزية.
+2) سبب الخطأ في سطر واحد بالعربية، بلا مصطلحات نحوية.
+3) نوع الخطأ: جملة بلا فعل / الزمن / حرف جر / ترتيب الكلمات / كلمة خطأ / إملاء / ترجمة حرفية.
+ثم أعطني 3 عبارات طبيعية مفيدة عن الموضوع نفسه، مع معناها بالعربية.`,
+testL:w=>`Act as an English listening examiner for an A1 learner whose first language is Arabic.
+Make 8 short sentences about this week's topic: "${WEEKS[w-1].t}", using these phrases: ${wkPh(w).join(' / ')}.
+Include 2 negatives (don't, doesn't or didn't) and 2 questions.
+Read sentence 1 slowly, then stop and wait for my Arabic translation.
+Repeat a sentence only if I say "repeat" (maximum 2 times).
+Do not tell me if I am right until the end.
+At the end, give my score out of 8 and show all 8 sentences in writing.`,
+grade:w=>`هذا تفريغ اختبار المحادثة الأسبوعي (الأسبوع ${w}) لمتعلم مستواه A1، من محادثة صوتية مع ChatGPT:
+(الصق نص المحادثة هنا)
+
+قيّم كل إجابة: صحيحة / جزئية / خاطئة.
+عُدّ الجمل التامة (فيها فاعل وفعل مناسب للسؤال) من 6، وعُدّ طلبات الإعادة.
+اذكر أكثر 3 أخطاء تكرارًا مع الجملة الصحيحة، ونوع كل خطأ.
+ثم القرار: أتقدم للأسبوع التالي إذا كان الاستماع 6/8 فأكثر والجمل التامة 4/6 فأكثر، وإلا أعيد الأسبوع.
+درجة الاستماع: (اكتبها هنا من 8)`
+};
+P.testS=w=>`Act as a friendly English examiner. My level is A1.
+Ask me these 6 questions one by one, slowly. Wait for my full answer.
+Do not correct me and do not help me during the test. If I say "repeat", repeat the question once.
+${WEEKS[w-1].qs.map((q,i)=>(i+1)+'. '+q).join('\n')}
+When I finish question 6, say "Test finished" only.`;
+
+/* ---------- المهام ---------- */
+function tasks(w,d,tr){
+ const W=WEEKS[w-1];
+ if(d===7){
+  const t=[
+   {h:'اختبار الاستماع',m:8,s:['انسخ الأمر، والصقه في محادثة جديدة في ChatGPT، ثم اضغط زر الصوت.','ترجم كل جملة إلى العربية بصوتك. الدرجة من 8.'],c:['testL']},
+   {h:'مقابلة المحادثة',m:8,s:['أمر جديد في محادثة جديدة. أجب عن 6 أسئلة دون مساعدة.','عُدّ كم مرة طلبت الإعادة.'],c:['testS']},
+   {h:'التصحيح مع Claude وتسجيل النتيجة',m:7,s:['انسخ نص المقابلة من ChatGPT والصقه في Claude مع أمر التصحيح.','سجّل الأرقام في تبويب «الاختبارات» لتعرف هل تتقدم أم تعيد الأسبوع.'],c:['grade'],go:'tests'},
+   {h:'مراجعة خفيفة للبطاقات',m:2,s:['راجع المستحق فقط.'],go:'phrases'}];
+  if(w===4) t.push({h:'الاختبار الشهري الأول',m:45,s:['في يوم مستقل قريب، اكتب لـ Claude في هذا المشروع: «ابدأ الاختبار الشهري الأول».']});
+  return tr==='10'?[t[0],t[3]]:tr==='20'?t.slice(0,3):t;
+ }
+ const D=W.days[d-1], les=D.l;
+ const lis=les.story?{h:'استماع: '+les.t,m:0,s:['انسخ أمر القصة والصقه في ChatGPT، ثم اضغط زر الصوت.','اسمع القصة، وأجب عن الأسئلة الثلاثة بصوتك، ثم اسمعها بالسرعة العادية.','بعدها أغلق الصوت واقرأ القصة مكتوبة في المحادثة، وانسخ منها عبارتين جميلتين.'],c:['story']}
+  :{h:'استماع: ',en:les.t,m:0,link:les,s:['اسمع المقطع مرتين بلا نص. لا تقلق إن لم تفهم كل شيء.','افتح النص (Script) واسمع وأنت تقرأ.','حل الأسئلة (Quiz)، ثم اسمع مرة أخيرة بلا نص.']};
+ const talkTask={h:'محادثة صوتية مع ChatGPT: '+D.ta,m:0,s:['انسخ الأمر والصقه في محادثة جديدة، ثم اضغط زر الصوت وتكلم.','حاول أن تقول جملة تامة فيها فعل، حتى لو كانت قصيرة.','في النهاية قل Finish واقرأ أخطاءك.'],c:['talk']};
+ const review={h:'مراجعة بطاقات العبارات',m:0,s:['اقرأ المعنى العربي، وقل الإنجليزية بصوت عالٍ قبل كشفها.','اضغط «استمع» وكرر بعد الصوت.'],go:'phrases'};
+ const writeDay=w>=2&&(d===3||d===6);
+ if(tr==='45'){
+  review.m=5;lis.m=12;talkTask.m=15;
+  const sh={h:'الظل (Shadowing)',m:8,s:['اختر 3 أو 4 جمل من المقطع أو من عبارات الأسبوع في الأسفل.','اسمع الجملة، أوقف، وكررها 3 مرات بالإيقاع نفسه.','ثم تكلم مع الصوت في الوقت نفسه. سجّل صوتك مرة وقارنه.']};
+  const log=writeDay?{h:'كتابة قصيرة وتصحيح مع Claude',m:5,s:['اكتب 3 إلى 5 جمل عن: '+D.ta+'.','الصقها في Claude مع الأمر، وانقل الأخطاء إلى السجل.'],c:['write'],go:'errors'}
+   :{h:'التسجيل',m:5,s:['أضف 3 عبارات جديدة إلى بنك العبارات.','أضف أهم خطأين من ملخص ChatGPT إلى سجل الأخطاء.'],go:'errors'};
+  const t=[review,lis,sh,talkTask,log];
+  if(D.task) t.splice(4,0,{h:'مهمة الأسبوع',m:0,s:[W.task],c:['talk']});
+  return t;
+ }
+ if(tr==='20'){
+  review.m=4;lis.m=6;talkTask.m=8;
+  if(!les.story) lis.s=['اسمع المقطع مرة بلا نص، ثم مرة مع النص.','حل سؤالين من الأسئلة إن تيسر.'];
+  return [review,lis,talkTask,{h:'التسجيل',m:2,s:['عبارة جديدة واحدة وخطأ واحد على الأقل.'],go:'errors'}];
+ }
+ review.m=5;
+ return [review,{h:'5 أسئلة سريعة مع ChatGPT',m:5,s:['انسخ الأمر القصير، والصقه، ثم اضغط زر الصوت وأجب عن 5 أسئلة عن: '+D.ta+'.'],c:['quick']}];
+}
+
+/* ---------- الحالة والحفظ ---------- */
+const K='eng-journey-v1';
+const def=()=>({v:1,week:1,day:1,track:'45',checks:{},srs:{},rate:'0.85',started:today()});
+let S=def(), V=[], E=[], T=[], db=null, ready=false, stTimer=null, chain=Promise.resolve(), synced=false;
+try{const j=JSON.parse(localStorage.getItem(K)||'null');if(j){S=Object.assign(def(),j.S||{});V=j.V||[];E=j.E||[];T=j.T||[];synced=!!j.synced}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(K,JSON.stringify({S,V,E,T,synced}))}catch(e){}};
+const setSave=(t)=>{$('#save').textContent='الحفظ: '+t};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const W8=fn=>{chain=chain.then(fn).catch(e=>{setSave(e&&e.code==='quota_exceeded'?'المساحة ممتلئة':'تعذر الحفظ في الحساب، محفوظ على الجهاز')})};
+function persist(){saveLocal();if(!db||!ready)return;clearTimeout(stTimer);stTimer=setTimeout(()=>{stTimer=null;const snap=clone(S);W8(()=>db.doc('me/state').set(snap))},500)}
+const ITEMS={vocab:()=>V,errors:()=>E,tests:()=>T};
+function putItem(c,it){const a=ITEMS[c]();const i=a.findIndex(x=>x.id===it.id);if(i>=0)a[i]=it;else a.push(it);saveLocal();if(db&&ready){const cp=clone(it);W8(()=>db.collection('me/state/'+c).doc(cp.id).set(cp))}}
+function delItem(c,id){const a=ITEMS[c]();const i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);saveLocal();if(db&&ready)W8(()=>db.collection('me/state/'+c).doc(id).delete())}
+function setArr(c,arr){if(c==='vocab')V=arr;else if(c==='errors')E=arr;else T=arr}
+
+function connect(){$('#expDl').classList.remove('hide');setSave('على هذا الجهاز')}
+let tts=null, dl=null;
+if('speechSynthesis' in window)document.body.classList.add('has-voice');
+function speak(text){
+ const r=Number(S.rate)||0.85;
+  fallback(text,r);
+}
+function fallback(text,r){try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('النطق غير متاح هنا')}}
+
+/* ---------- البطاقات ---------- */
+const INT=[0,1,2,4,7,14,30];
+const allPh=()=>PH.filter(p=>p.w<=S.week).map(p=>Object.assign({},p,S.srs[p.id]||{b:0,due:today()})).concat(V.map(v=>Object.assign({b:0,due:today()},v)));
+const due=()=>allPh().filter(p=>p.due<=today()).sort((a,b)=>a.b-b.b||(a.due<b.due?-1:1));
+let shown=false, cur=null;
+function grade(p,ok){
+ const b=ok?Math.min((p.b||0)+1,6):1, d=addDays(today(),INT[b]);
+ if(p.seed){S.srs[p.id]={b,due:d};persist()}else{putItem('vocab',Object.assign({},V.find(v=>v.id===p.id),{b,due:d}))}
+ shown=false;renderPhrases();renderToday();
+}
+function renderFlash(){
+ const q=due(), f=$('#flash');
+ cur=q[0]||null;
+ if(!cur){f.innerHTML='<div class="q">أنهيت مراجعة اليوم</div><div>ارجع غدًا. أضف عبارات جديدة مما سمعته.</div>';return}
+ f.innerHTML=`<div class="note" style="color:#cfd5ff">بقي ${q.length} · المستوى ${cur.b||0} من 6</div><div class="q">${esc(cur.ar||'')}</div>`+
+ (shown?`<div class="a en">${esc(cur.en)}</div><div class="row" style="justify-content:center"><button class="listen" data-say="${esc(cur.en)}">استمع</button></div><div class="row" style="justify-content:center"><button id="fHard">صعبة، أعدها غدًا</button><button class="pri" id="fOk">قلتها صحيحة</button></div>`
+ :`<div class="note" style="color:#cfd5ff">قلها بصوت عالٍ أولًا</div><div class="row" style="justify-content:center"><button class="pri" id="fShow">اكشف العبارة</button></div>`);
+}
+function renderPhrases(){
+ renderFlash();
+ const a=allPh();
+ $('#stDue').textContent=due().length;$('#stMature').textContent=a.filter(p=>(p.b||0)>=4).length;$('#stAll').textContent=a.length;
+ const f=$('#phFilter').value||'all', s=($('#phSearch').value||'').toLowerCase();
+ const list=(f==='all'?PH.map(p=>Object.assign({},p,S.srs[p.id]||{b:0})).concat(V):f==='mine'?V:PH.filter(p=>p.w==f).map(p=>Object.assign({},p,S.srs[p.id]||{b:0})))
+  .filter(p=>!s||(p.en+' '+(p.ar||'')).toLowerCase().includes(s));
+ $('#phList').innerHTML=list.map(p=>`<div class="ph"><div><div class="en">${esc(p.en)}</div><div class="ar">${esc(p.ar||'')}${p.seed?`<span class="tag">الأسبوع ${p.w}${p.w>S.week?' · لم يُفتح بعد':''}</span>`:`<span class="tag">${esc(p.src||'من إضافتك')}</span>`}<span class="tag">مستوى ${p.b||0}</span></div></div><div class="row"><button class="sm listen" data-say="${esc(p.en)}">استمع</button>${p.seed?'':`<button class="sm" data-delv="${esc(p.id)}" aria-label="حذف">حذف</button>`}</div></div>`).join('')||'<p class="note">لا شيء هنا بعد.</p>';
+}
+
+/* ---------- اليوم ---------- */
+function dayDone(w,d){return !!S.checks[w+'-'+d+'-done']}
+function renderToday(){
+ const w=S.week,d=S.day,W=WEEKS[w-1];
+ $$('#trackSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.track));
+ $('#dayTitle').textContent=`الأسبوع ${w} · اليوم ${d} — ${W.t}`;
+ $('#dayTopic').textContent=d===7?'يوم الاختبار الأسبوعي':'موضوع المحادثة: '+W.days[d-1].ta;
+ $('#dots').innerHTML=[1,2,3,4,5,6,7].map(i=>`<button class="dot ${dayDone(w,i)?'done':''} ${i===d?'cur':''}" data-day="${i}" aria-label="اليوم ${i}">${i===7?'✎':i}</button>`).join('');
+ const ts=tasks(w,d,S.track);
+ $('#taskList').innerHTML=ts.map((t,i)=>{const k=`${w}-${d}-${S.track}-${i}`,on=!!S.checks[k];
+  return `<div class="card task ${on?'done':''}"><button class="chk ${on?'on':''}" data-chk="${k}" aria-pressed="${on}" aria-label="تم">${on?'✓':''}</button><div><h4>${esc(t.h)}${t.en?`<span class="en">${esc(t.en)}</span>`:''}</h4><span class="min">${t.m} دقائق</span><ol>${t.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="row">${t.link?`<a class="btn sm dark" href="${esc(t.link.u)}" target="_blank" rel="noopener">افتح الدرس</a><span class="note">${esc(t.link.s)}</span>`:''}${(t.c||[]).map(c=>`<button class="sm" data-copy="${c}">نسخ أمر ${c==='write'||c==='grade'?'Claude':'ChatGPT'}</button>`).join('')}${t.go?`<a class="btn sm" href="#${t.go}">افتح ${t.go==='phrases'?'البطاقات':t.go==='errors'?'السجل':'الاختبارات'}</a>`:''}</div></div></div>`}).join('');
+ const total=ts.reduce((a,t)=>a+t.m,0);
+ $('#taskList').insertAdjacentHTML('afterbegin',`<p class="note">مجموع اليوم: ${total} دقيقة تقريبًا. علّم كل مهمة بعد إنهائها.</p>`);
+ $('#weekPhrases').innerHTML=PH.filter(p=>p.w===w).map(p=>`<div class="ph"><div><div class="en">${esc(p.en)}</div><div class="ar">${esc(p.ar)}</div></div><button class="sm listen" data-say="${esc(p.en)}">استمع</button></div>`).join('');
+ $('#dueN').textContent=due().length;
+ $('#hdrWeek').textContent=`الأسبوع ${w} من 4`;
+ $('#hdrStreak').textContent='أيام منجزة: '+Object.keys(S.checks).filter(k=>k.endsWith('-done')).length;
+}
+function toggleCheck(k){
+ if(S.checks[k])delete S.checks[k];else S.checks[k]=today();
+ const w=S.week,d=S.day,n=tasks(w,d,S.track).length;
+ let all=true;for(let i=0;i<n;i++)if(!S.checks[`${w}-${d}-${S.track}-${i}`])all=false;
+ const dk=w+'-'+d+'-done';
+ if(all){if(!S.checks[dk]){S.checks[dk]=S.track;toast('أحسنت، اكتمل اليوم')}}else delete S.checks[dk];
+ persist();renderToday();
+}
+function moveDay(n){let w=S.week,d=S.day+n;if(d>7){if(w<4){w++;d=1}else d=7}if(d<1){if(w>1){w--;d=7}else d=1}S.week=w;S.day=d;persist();renderToday();renderPhrases()}
+
+/* ---------- الأخطاء ---------- */
+function renderErrors(){
+ const by={};E.forEach(e=>by[e.type]=(by[e.type]||0)+(e.n||1));
+ const mx=Math.max(1,...Object.values(by));
+ $('#errTypes').innerHTML=Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="skill"><span>${esc(t)}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><span>${n}</span></div>`).join(''):'<p class="note">لم تسجّل أخطاء بعد. ابدأ من ملخص ChatGPT بعد أول محادثة.</p>';
+ const top=E.slice().sort((a,b)=>(b.n||1)-(a.n||1));
+ $('#errList').innerHTML=top.map(e=>`<div class="card"><div class="row"><div class="sp"><div class="en" style="text-decoration:line-through;opacity:.7">${esc(e.said)}</div><div class="en"><b>${esc(e.right)}</b></div><div class="note">${esc(e.type)}${e.note?' · '+esc(e.note):''} · ${esc(e.date||'')}</div></div><span class="big" style="font-size:28px">${e.n||1}×</span></div><div class="row" style="margin-top:6px"><button class="sm listen" data-say="${esc(e.right)}">استمع للصحيح</button><button class="sm" data-inc="${esc(e.id)}">تكرر +1</button><button class="sm" data-dele="${esc(e.id)}">حذف</button></div></div>`).join('');
+}
+function addError(toCard){
+ const said=$('#eSaid').value.trim(), right=$('#eRight').value.trim();
+ if(!said||!right){toast('اكتب ما قلته والصحيح');return}
+ putItem('errors',{id:uid(),said,right,type:$('#eType').value,note:$('#eNote').value.trim(),n:1,date:today()});
+ if(toCard)putItem('vocab',{id:uid(),en:right,ar:$('#eNote').value.trim()||'تصحيح: '+said,src:'من سجل الأخطاء',b:0,due:today(),date:today()});
+ ['#eSaid','#eRight','#eNote'].forEach(s=>$(s).value='');toast('سُجّل');renderErrors();renderPhrases();
+}
+
+/* ---------- الاختبارات ---------- */
+function decide(t){
+ if(t.kind!=='w'||t.L==null||t.S==null)return '';
+ const go=t.L>=6&&t.S>=4;
+ return `<div class="decision ${go?'go':'stay'}">${go?'تقدّم إلى الأسبوع '+Math.min(t.week+1,4)+(t.week===4?' ثم الاختبار الشهري':''):'أعد الأسبوع '+t.week+' بمواضيع جديدة. ركّز على '+(t.L<6?'الاستماع':'')+(t.L<6&&t.S<4?' و':'')+(t.S<4?'الجمل التامة':'')}.</div>`;
+}
+function renderTests(){
+ const rows=T.slice().sort((a,b)=>a.date<b.date?1:-1);
+ $('#testRows').innerHTML=rows.map(t=>`<tr><td>${esc(t.date)}</td><td>${t.kind==='m'?'شهري':'أسبوعي '+esc(t.week)}</td><td>${nn(t.L,'—')}/8</td><td>${nn(t.S,'—')}/6</td><td>${nn(t.R,'—')}</td><td>${t.P!=null?t.P+'/5':'—'}</td><td>${esc(t.note||'')}</td><td><button class="sm" data-delt="${esc(t.id)}">حذف</button></td></tr>`).join('')||'<tr><td colspan="8" class="note">لا نتائج بعد. أول اختبار أسبوعي في اليوم 7.</td></tr>';
+ const asc=rows.slice().reverse();
+ const base=[{lab:'البداية',L:4,S:1}].concat(asc.map(t=>({lab:t.date.slice(5)+(t.kind==='m'?' ش':''),L:t.L,S:t.S})));
+ $('#trend').innerHTML=`<div class="grid2"><div class="card"><b>الاستماع من 8</b>${base.map(x=>`<div class="skill"><span class="en">${esc(x.lab)}</span><div class="bar"><i style="width:${(x.L||0)/8*100}%"></i></div><span>${nn(x.L,'—')}</span></div>`).join('')}</div><div class="card"><b>جمل المحادثة التامة من 6</b>${base.map(x=>`<div class="skill"><span class="en">${esc(x.lab)}</span><div class="bar"><i style="width:${(x.S||0)/6*100}%;background:var(--deep)"></i></div><span>${nn(x.S,'—')}</span></div>`).join('')}</div></div>`;
+}
+function addTest(){
+ const num=s=>{const v=$(s).value;return v===''?null:Number(v)};
+ const t={id:uid(),kind:$('#tKind').value,week:Number($('#tWeek').value),date:$('#tDate').value||today(),L:num('#tL'),S:num('#tS'),R:num('#tR'),P:num('#tP'),note:$('#tN').value.trim()};
+ if(t.L==null&&t.S==null){toast('اكتب درجة الاستماع أو المحادثة');return}
+ if(t.kind==='m'){t.levels={};SK.forEach(([k])=>{t.levels[k]=$('#ml-'+k).value})}
+ putItem('tests',t);
+ $('#decision').innerHTML=decide(t);
+ ['#tL','#tS','#tR','#tP','#tN'].forEach(s=>$(s).value='');
+ renderTests();renderLevel();toast('حُفظت النتيجة');
+}
+
+/* ---------- مستواي والخطة ---------- */
+function renderLevel(){
+ const m=T.filter(t=>t.kind==='m'&&t.levels).sort((a,b)=>a.date<b.date?1:-1)[0];
+ $('#skills').innerHTML=SK.map(([k,n,b])=>{const lb=LVV[b],lm=m?LVV[m.levels[k]]:null;
+  return `<div class="skill"><span>${n}<br><span class="note">${esc(SKN[k])}</span></span><div><div class="bar"><i style="width:${lb/5*100}%;background:var(--deep)"></i></div>${lm?`<div class="bar" style="margin-top:4px"><i style="width:${lm/5*100}%"></i></div>`:''}</div><span class="lvl">${esc(m?m.levels[k]:b)}</span></div>`}).join('');
+ $('#skillsNote').textContent=m?'الداكن: التشخيص (15 ديسمبر 2026). الأحمر: الاختبار الشهري بتاريخ '+m.date+'.':'الأشرطة الداكنة: نتيجة التشخيص (15 ديسمبر 2026). يظهر شريط أحمر بعد أول اختبار شهري.';
+ const tl=[['A2',3,4],['B1',10,12],['B2',20,24],['آيلتس 7 (بداية C1)',28,36]];
+ $('#timeline').innerHTML=tl.map(([n,a,b])=>`<div class="skill"><span>${n}</span><div class="bar"><i style="width:${b/36*100}%;background:linear-gradient(to left,var(--acc) ${a/b*100}%,rgba(255,90,78,.35) ${a/b*100}%)"></i></div><span>${a}–${b} شهرًا</span></div>`).join('');
+}
+function renderPlan(){
+ const cw=S.week<=4?0:0;
+ $('#road').innerHTML=ROAD.map((r,i)=>`<li class="${i===cw?'now':''}"><b>${r[0]}</b><span class="note">${r[1]}</span><p>${r[2]}</p></li>`).join('');
+ $('#weeksDetail').innerHTML=WEEKS.map(W=>`<details ${W.n===S.week?'open':''}><summary>الأسبوع ${W.n}: ${W.t}${dayDone(W.n,7)?' ✓':''}</summary><p><b>الهدف:</b> ${esc(W.goal)}</p><p class="note">${esc(W.hint)}</p><p><b>دروس الاستماع:</b></p><ol>${W.days.map((D,i)=>`<li>${D.l.u?`<a href="${esc(D.l.u)}" target="_blank" rel="noopener" class="en">${esc(D.l.t)}</a> <span class="note">${esc(D.l.s)}</span>`:esc(D.l.t)} · محادثة: ${esc(D.ta)}</li>`).join('')}<li>اختبار أسبوعي</li></ol><p><b>مهمة الأسبوع:</b> ${esc(W.task)}</p><p><b>أسئلة المقابلة:</b></p><ol class="en" style="text-align:left">${W.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><p class="note">${PH.filter(p=>p.w===W.n).length} عبارة جديدة.</p><button class="sm" data-jump="${W.n}">ابدأ هذا الأسبوع</button></details>`).join('');
+ $('#method').innerHTML=METHOD.map(([a,b])=>`<div class="card"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+ $('#gates').innerHTML=GATES.map(g=>`<tr>${g.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+}
+function renderTools(){
+ const w=S.week, D=WEEKS[w-1].days[Math.min(S.day,6)-1];
+ const list=[['talk','ChatGPT · المحادثة اليومية'],['quick','ChatGPT · 5 أسئلة سريعة (يوم 10 دقائق)'],['story','ChatGPT · قصة استماع'],['write','Claude · تصحيح الكتابة'],['testL','ChatGPT · اختبار الاستماع الأسبوعي'],['testS','ChatGPT · مقابلة المحادثة الأسبوعية'],['grade','Claude · تصحيح الاختبار الأسبوعي']];
+ $('#prompts').innerHTML='<p class="note">الأوامر تتغير تلقائيًا بحسب أسبوعك ويومك الحاليين.</p>'+list.map(([k,n])=>`<details><summary>${n}</summary><div class="row"><button class="sm dark" data-copy="${k}">نسخ</button></div><pre class="${k==='write'||k==='grade'?'ar':''}">${esc(promptFor(k))}</pre></details>`).join('');
+ $('#resources').innerHTML=RES.map(([n,u,d])=>`<div class="ph"><div><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><div class="ar">${esc(d)}</div></div><a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">افتح</a></div>`).join('');
+ $('#rate').value=S.rate;
+ $('#saveExplain').textContent='تقدّمك يحفظ تلقائيًا في هذا المتصفح على هذا الجهاز فقط. خذ نسخة احتياطية كل أسبوع (نسخ أو تنزيل ملف)، واستعدها هنا عند تغيير الجهاز أو المتصفح.';
+}
+function promptFor(k){
+ const w=S.week, d=Math.min(S.day,6), D=WEEKS[w-1].days[d-1];
+ if(k==='talk'){return P.talk(D.tp,w)+(S.day===6?'\n\nToday is my task day. Task: '+({1:'I will introduce myself to a new classmate for one minute.',2:'I will describe what I and the people around me are doing now, then my likes and dislikes.',3:'I will tell you the story of my day yesterday: first, then, after that.',4:'I will talk about my plans for next week and my opinion about learning English.'}[w])+' Listen first, then correct my story and say it back to me correctly.':'')}
+ if(k==='quick')return P.quick(D.tp);
+ if(k==='story'){const st=WEEKS[w-1].days.find((x,i)=>i===d-1&&x.l.story)||WEEKS[2].days[0];return P.story(st.l.story)}
+ if(k==='write')return P.write(D.ta);
+ return P[k](w);
+}
+
+/* ---------- النسخ والتصدير ---------- */
+function copyText(t){
+ const done=()=>toast('نُسخ. الصقه الآن');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>manual(t));}else manual(t);
+}
+function manual(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('نُسخ')}catch(e){toast('انسخ يدويًا من تبويب الأدوات')}a.remove()}
+const backup=()=>JSON.stringify({v:1,app:'eng-journey',at:today(),S,V,E,T});
+let pendingImp=null;
+function readImport(txt){
+ try{const j=JSON.parse(txt);if(!j||!j.S)throw 0;pendingImp=j;$('#impConfirm').classList.remove('hide')}catch(e){toast('النص ليس نسخة احتياطية صحيحة')}
+}
+function applyImport(){
+ const j=pendingImp;if(!j)return;
+ const oldIds={vocab:V.map(x=>x.id),errors:E.map(x=>x.id),tests:T.map(x=>x.id)};
+ S=Object.assign(def(),j.S);V=j.V||[];E=j.E||[];T=j.T||[];
+ saveLocal();
+ if(db&&ready){
+  const s=clone(S);W8(()=>db.doc('me/state').set(s));
+  for(const c of Object.keys(ITEMS)){const now=ITEMS[c]();const keep=new Set(now.map(x=>x.id));
+   oldIds[c].filter(id=>!keep.has(id)).forEach(id=>W8(()=>db.collection('me/state/'+c).doc(id).delete()));
+   now.forEach(it=>{const cp=clone(it);W8(()=>db.collection('me/state/'+c).doc(cp.id).set(cp))})}
+ }
+ pendingImp=null;$('#impConfirm').classList.add('hide');$('#impText').value='';renderAll();toast('استُعيد تقدمك');
+}
+
+/* ---------- العرض والتنقل ---------- */
+function renderAll(){renderToday();renderPhrases();renderErrors();renderTests();renderLevel();renderPlan();renderTools()}
+const TABS=['today','phrases','errors','tests','plan','level','tools'];
+function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:'today';$$('section').forEach(s=>s.classList.toggle('on',s.id===t));$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));const a=$('#tabs a.on');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+$('#eType').innerHTML=ETYPES.map(t=>`<option>${t}</option>`).join('');
+$('#tWeek').innerHTML=WEEKS.map(W=>`<option value="${W.n}">${W.n}</option>`).join('');
+$('#phFilter').innerHTML='<option value="all">كل العبارات</option><option value="mine">عباراتي المضافة</option>'+WEEKS.map(W=>`<option value="${W.n}">الأسبوع ${W.n}</option>`).join('');
+$('#mLevelSel').innerHTML=SK.map(([k,n,b])=>`<div><label for="ml-${k}">${n}</label><select id="ml-${k}">${LV.map(l=>`<option ${l===b?'selected':''}>${l}</option>`).join('')}</select></div>`).join('');
+$('#diagErr').innerHTML=DIAG.map(r=>`<tr>${r.map((x,i)=>`<td class="${i<2?'en':''}">${esc(x)}</td>`).join('')}</tr>`).join('');
+$('#tDate').value=today();
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
+ if(ds.k){S.track=ds.k;persist();renderToday();return}
+ if(ds.chk){toggleCheck(ds.chk);return}
+ if(ds.day){S.day=Number(ds.day);persist();renderToday();renderTools();return}
+ if(ds.copy){copyText(promptFor(ds.copy));return}
+ if(ds.say){speak(ds.say);return}
+ if(ds.delv){delItem('vocab',ds.delv);renderPhrases();return}
+ if(ds.dele){delItem('errors',ds.dele);renderErrors();return}
+ if(ds.inc){const it=E.find(x=>x.id===ds.inc);if(it){putItem('errors',Object.assign({},it,{n:(it.n||1)+1,date:today()}));renderErrors()}return}
+ if(ds.delt){delItem('tests',ds.delt);renderTests();renderLevel();return}
+ if(ds.jump){S.week=Number(ds.jump);S.day=1;persist();location.hash='today';renderAll();return}
+ switch(b.id){
+  case 'prevDay':moveDay(-1);renderTools();break;
+  case 'nextDay':moveDay(1);renderTools();break;
+  case 'goReview':location.hash='phrases';break;
+  case 'fShow':shown=true;renderFlash();if(cur)speak(cur.en);break;
+  case 'fOk':if(cur)grade(cur,true);break;
+  case 'fHard':if(cur)grade(cur,false);break;
+  case 'addPh':{const en=$('#nEn').value.trim(),ar=$('#nAr').value.trim();if(!en){toast('اكتب العبارة بالإنجليزية');break}putItem('vocab',{id:uid(),en,ar,src:$('#nSrc').value.trim(),b:0,due:today(),date:today()});['#nEn','#nAr','#nSrc'].forEach(s=>$(s).value='');toast('أضيفت للبطاقات');renderPhrases();renderToday();break}
+  case 'addErr':addError(false);break;
+  case 'errToCard':addError(true);break;
+  case 'addTest':addTest();break;
+  case 'expCopy':copyText(backup());break;
+  case 'qCopy':copyText(backup());toast('نُسخ الكود. الصقه في الملاحظات');break;
+  case 'qLoad':{const t=$('#qText').value.trim();if(!t){toast('الصق الكود أولًا');break}try{const j=JSON.parse(t);if(!j||!j.S)throw 0;pendingImp=j;applyImport();$('#qRestore').classList.add('hide');$('#qText').value=''}catch(e){toast('الكود غير صحيح، انسخه كاملًا')}break}
+  case 'expDl':{try{const bl=new Blob([backup()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='english-progress-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('جارٍ تنزيل الملف')}catch(e){toast('استعمل زر النسخ')}break}
+  case 'impBtn':{const t=$('#impText').value.trim();if(t)readImport(t);else toast('الصق النص أو اختر الملف');break}
+  case 'impYes':applyImport();break;
+  case 'impNo':pendingImp=null;$('#impConfirm').classList.add('hide');break;
+ }
+});
+$('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#impText').value=r.result;readImport(r.result)};r.readAsText(f)});
+$('#phFilter').addEventListener('change',renderPhrases);
+$('#phSearch').addEventListener('input',renderPhrases);
+$('#tKind').addEventListener('change',()=>$('#mLevels').classList.toggle('hide',$('#tKind').value!=='m'));
+$('#tWeek').value=String(S.week);
+$('#rate').addEventListener('change',()=>{S.rate=$('#rate').value;persist();speak('I want to speak English well.')});
+document.addEventListener('keydown',e=>{if(location.hash==='#phrases'&&cur&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key===' '&&!shown){e.preventDefault();shown=true;renderFlash();speak(cur.en)}}});
+
+let hadLocal=false;try{hadLocal=!!localStorage.getItem(K)}catch(e){}
+if(!hadLocal)$('#qRestore').classList.remove('hide');
+route();renderAll();connect();
+}
+</script>
+</body>
+</html>
